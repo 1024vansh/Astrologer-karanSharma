@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  /* Royal purple / midnight */
+  --color-night: #0e0a28;
+  --color-royal: #1a1247;
+  --color-royal-2: #241a5e;
+  --color-royal-3: #33267d;
+  /* Gold */
+  --color-gold: #d4af61;
+  --color-gold-light: #ecd49c;
+  --color-gold-deep: #9a7128;
+  /* Ivory / cream */
+  --color-ivory: #fbf7ee;
+  --color-cream: #f3ead8;
+  --color-ink: #1d1838;
+  --color-muted: #5c5677;
+  --color-soft: #cdc6e3;
+  --color-line: #e5dac3;
+  --color-line-dark: rgba(212, 175, 97, 0.25);
+  /* WhatsApp green (deeper shade keeps white text readable) */
+  --color-wa: #1da851;
+  --color-wa-hover: #188f45;
+  --color-wa-bright: #25d366;
+
+  --font-serif: var(--font-cormorant), var(--font-tiro), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-mukta), system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+body {
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Devanagari ko thodi zyada line-height chahiye (matra cut na ho) */
+html[lang="hi"] h1, html[lang="hi"] h2, html[lang="hi"] h3 { line-height: 1.32; }
+html[lang="hi"] p, html[lang="hi"] li { line-height: 1.75; }
+
+::selection { background: var(--color-gold-light); color: var(--color-night); }
+
+/* Very subtle starfield for dark sections */
+.stars {
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, rgba(255,255,255,.5), transparent 60%),
+    radial-gradient(1px 1px at 78% 12%, rgba(255,255,255,.4), transparent 60%),
+    radial-gradient(1px 1px at 42% 64%, rgba(236,212,156,.55), transparent 60%),
+    radial-gradient(1px 1px at 88% 72%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(1px 1px at 25% 85%, rgba(255,255,255,.35), transparent 60%),
+    radial-gradient(1px 1px at 62% 30%, rgba(255,255,255,.45), transparent 60%);
+  background-size: 380px 380px;
+}
+
+.rule { display: inline-block; width: 2.25rem; height: 1px; background: currentColor; opacity: .7; vertical-align: middle; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] .faq-icon { transform: rotate(45deg); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* Letter-spacing Devanagari ko tod deta hai — Hindi mein band */
+html[lang="hi"] [class*="tracking-"] { letter-spacing: normal !important; }
